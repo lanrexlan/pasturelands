@@ -15,12 +15,12 @@ const team = [
   {
     name: "Osundoja Osundare",
     role: "Founder & CEO",
-    bio: "Osundoja leads Pasturelands and is the person investor enquiries go to. Osundoja is also the founder of Dodja Errands, a Nigerian platform that connects people who need pickups and deliveries with independent riders nearby.",
+    bio: "Osundoja founded Pasturelands to buy homes directly from owners in Abuja and Lagos, and leads the company as CEO. Investor enquiries go straight to Osundoja.",
   },
   {
     name: "Olanrewaju Akande",
     role: "Co-Founder & COO",
-    bio: "Olanrewaju runs day-to-day operations at Pasturelands. His background is in agricultural engineering and data science. He is also Chief Operating Officer of Rankine Innovation Lab, where he leads operations, partnerships and regulatory strategy, and he co-founded Dodja Errands with Osundoja.",
+    bio: "Olanrewaju runs operations at Pasturelands. He is also a co-founder and Chief Operating Officer of Rankine Innovation Lab, where he leads commercial partnerships, investor relations and regulatory strategy, and he is the school administrator at Baobab Digital Academy.",
   },
 ];
 
