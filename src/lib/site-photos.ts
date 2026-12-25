@@ -74,6 +74,10 @@ export const photos = {
   about: ikoyiGardens,
   homes: ikoyiStreet,
   sell: katampeHome,
+  guideAbuja: katampeRoofs,
+  guideLagos: ikoyi,
+  guideAbroad: ikoyiGardens,
+  guideInherited: katampeHome,
 } satisfies Record<string, Photo>;
 
 /** One entry per original photo, for the credits page. */

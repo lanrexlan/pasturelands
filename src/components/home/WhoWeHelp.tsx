@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { photos } from "@/lib/site-photos";
 import { PhotoFigure } from "../PhotoFigure";
 import { Container, Eyebrow } from "../ui";
 
-const sellers = [
+const sellers: { who: string; line: string; href?: string; more?: string }[] = [
   {
     who: "Relocating abroad",
     line: "You have a flight date and can't wait six months for a buyer. We can work to your timetable.",
@@ -10,10 +11,14 @@ const sellers = [
   {
     who: "Selling an inherited home",
     line: "The family has agreed to sell. We make sure every owner signs, so the sale is clean and final.",
+    href: "/sell/inherited-home",
+    more: "How it works for families",
   },
   {
     who: "Living outside Nigeria",
     line: "You own a home in Abuja or Lagos but can't be here to manage a sale. We deal with you by WhatsApp and email.",
+    href: "/sell/from-abroad",
+    more: "How to sell from abroad",
   },
   {
     who: "Under financial pressure",
@@ -43,6 +48,11 @@ export function WhoWeHelp() {
             <li key={s.who} className="bg-green-900 py-8 sm:p-8 lg:min-h-64">
               <h3 className="text-[1.75rem] text-sand">{s.who}</h3>
               <p className="mt-3">{s.line}</p>
+              {s.href && (
+                <Link href={s.href} className="mt-3 inline-flex min-h-11 items-center font-bold text-gold underline underline-offset-4">
+                  {s.more}
+                </Link>
+              )}
             </li>
           ))}
           <li className="bg-green-900">

@@ -58,6 +58,15 @@ export const options = {
     { value: "phone", label: "Phone call" },
     { value: "email", label: "Email" },
   ],
+  heardFrom: [
+    { value: "google", label: "Google or another search" },
+    { value: "facebook_instagram", label: "Facebook or Instagram" },
+    { value: "whatsapp", label: "A WhatsApp message or group" },
+    { value: "friend_family", label: "A friend or relative" },
+    { value: "professional", label: "A lawyer, agent or other professional" },
+    { value: "contacted", label: "Pasturelands contacted me" },
+    { value: "other", label: "Somewhere else" },
+  ],
 } as const;
 
 type Opt = readonly { value: string }[];
@@ -152,6 +161,7 @@ export const stepSchemas = [
     email: z.union([z.literal(""), z.email("That email address doesn't look right.")]),
     country: z.string().trim().min(2, "Tell us which country you live in.").max(80),
     contactPref: z.enum(values(options.contactPref), { message: "Choose how you'd like us to contact you." }),
+    heardFrom: z.union([z.enum(values(options.heardFrom)), z.literal("")]),
     consent: z.literal(true, { message: "Please agree to the privacy notice so we can use your details." }),
   }),
 ] as const;
@@ -204,6 +214,7 @@ export type LeadInput = {
   email: string;
   country: string;
   contactPref: string;
+  heardFrom: string;
   consent: boolean;
 };
 
@@ -227,6 +238,7 @@ export const emptyLead: LeadInput = {
   email: "",
   country: "Nigeria",
   contactPref: "whatsapp",
+  heardFrom: "",
   consent: false,
 };
 
