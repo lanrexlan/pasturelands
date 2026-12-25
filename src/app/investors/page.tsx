@@ -17,7 +17,7 @@ export default function InvestorsPage() {
   return (
     <>
       <PageIntro eyebrow="Private investment" title="Build what comes next."><p>Pasturelands raises capital privately from a limited number of investors. Contact us to request information.</p></PageIntro>
-    <section className="bg-paper">
+    <section data-hide-wa className="bg-paper">
       <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div className="animate-rise">
           <h2 className="text-[2.25rem] sm:text-[3rem]">Request information.</h2>

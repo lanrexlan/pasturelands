@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { PhotoFigure } from "@/components/PhotoFigure";
 import { Eyebrow, WhatsAppIcon } from "@/components/ui";
 import { hasWhatsApp, site, telHref, whatsappLink } from "@/lib/site";
+import { photos } from "@/lib/site-photos";
 import { SellForm } from "./SellForm";
 
 export const metadata: Metadata = {
@@ -61,7 +62,7 @@ export default function SellPage() {
             </p>
             <p className="mt-3 text-[0.9375rem]">{site.replyPromise}</p>
           </div>
-          <Image src="/images/architecture-hero.webp" alt="" width={600} height={450} className="mt-8 hidden aspect-[4/3] w-full object-cover object-right lg:block" />
+          <PhotoFigure photo={photos.sell} sizes="(min-width: 1024px) 34vw, 1px" className="mt-8 hidden aspect-[4/3] w-full lg:block" />
         </aside>
 
         <div className="seller-form-panel bg-paper p-0 sm:p-6 lg:p-8">

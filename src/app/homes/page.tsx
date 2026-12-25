@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/form/EnquiryForm";
 import { ListingCard } from "@/components/homes/ListingCard";
-import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
+import { PhotoFigure } from "@/components/PhotoFigure";
 import { Container, Eyebrow, WhatsAppIcon } from "@/components/ui";
 import { getListings } from "@/lib/listings";
 import { hasWhatsApp, site, whatsappLink } from "@/lib/site";
+import { photos } from "@/lib/site-photos";
 
 export const revalidate = 300;
 
@@ -62,10 +63,10 @@ export default async function HomesPage() {
           </Container>
         </section>
       ) : (
-        <section aria-labelledby="empty-heading" className="bg-sand py-16 sm:py-20">
+        <section data-hide-wa aria-labelledby="empty-heading" className="bg-sand py-16 sm:py-20">
           <Container className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
             <div data-reveal className="lg:sticky lg:top-8 lg:self-start">
-              <Image src="/images/architecture-buyers.webp" alt="Architectural illustration of a renovated home; not a property listing" width={1000} height={900} className="aspect-[4/5] w-full object-cover object-right" />
+              <PhotoFigure photo={photos.homes} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] w-full lg:aspect-[4/5]" />
             </div>
             <div data-reveal className="border-t-4 border-green-900 bg-paper p-6 sm:p-10">
               <Eyebrow>Coming soon</Eyebrow>
