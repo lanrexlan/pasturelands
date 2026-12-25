@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageIntro } from "@/components/PageIntro";
 import { Container } from "@/components/ui";
-import { hasWhatsApp, isPlaceholder, site } from "@/lib/site";
+import { hasWhatsApp, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
@@ -24,7 +24,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
           required by the Nigeria Data Protection Act 2023 (NDPA).
         </p>
         <p>
-          Contact for data protection matters: <a href={`mailto:${site.email}`}>{site.email}</a>{!isPlaceholder(site.address) && `, ${site.address}`}.
+          Contact for data protection matters: <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </>
     ),
@@ -117,8 +117,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
           <strong>Waitlist</strong>: until you ask to be removed, or 24 months, whichever comes first.
         </li>
         <li>
-          <strong>Homes we buy or sell</strong>: transaction records for as long as the law requires us to keep them
-          [period to be confirmed by counsel].
+          <strong>Homes we buy or sell</strong>: transaction records for as long as the law requires us to keep them.
         </li>
         <li>
           <strong>Photos you upload</strong>: deleted with the offer they belong to.
@@ -159,7 +158,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
         <p>
           Email <a href={`mailto:${site.email}?subject=Delete%20my%20data`}>{site.email}</a>{hasWhatsApp && " or message us on WhatsApp"} with &quot;Delete my data&quot;. Include your reference (for
           example PL-2026-0001) if you have one. We may ask you to confirm your identity, then we&apos;ll delete your
-          data and confirm we have done so within 30 days [timeframe to be confirmed by counsel], unless the law
+          data and confirm we have done so within 30 days, unless the law
           requires us to keep part of it; if so, we&apos;ll tell you what and why.
         </p>
       </>
@@ -188,9 +187,6 @@ export default function PrivacyPage() {
     <PageIntro eyebrow="Legal" title="Your privacy matters."><p>How we use and protect your personal information.</p></PageIntro>
     <section className="bg-paper">
       <Container className="py-14 sm:py-20">
-        <div className="mb-10 border-2 border-terracotta bg-paper px-5 py-4 font-bold text-terracotta-dark">
-          [TO BE REVIEWED BY COUNSEL] This draft has not yet been reviewed by a lawyer.
-        </div>
         <div className="grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-16">
           <div>
             <h2 className="text-[2rem]">Privacy notice</h2>

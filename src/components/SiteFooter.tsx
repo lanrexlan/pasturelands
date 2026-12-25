@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hasWhatsApp, isPlaceholder, nav, site, telHref, whatsappLink } from "@/lib/site";
+import { hasWhatsApp, nav, site, telHref, whatsappLink } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
@@ -17,7 +17,7 @@ export function SiteFooter() {
           {hasWhatsApp && <a href={whatsappLink()} className="hover:text-sand">WhatsApp</a>}
         </div>
       </div>
-      <div className="flex flex-wrap justify-between gap-3 text-xs"><p>© {new Date().getFullYear()} {site.legalName}. Registered in Nigeria, {site.rcNumber}.</p>{!isPlaceholder(site.address) && <p>{site.address}</p>}</div>
+      <div className="flex flex-wrap justify-between gap-3 text-xs"><p>© {new Date().getFullYear()} {site.legalName}. Registered in Nigeria, {site.rcNumber}.</p></div>
     </div>
   </footer>;
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
 import { Arrow, ButtonLink, Container, Eyebrow } from "@/components/ui";
-import { isPlaceholder, site, telHref } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -12,8 +12,16 @@ export const metadata: Metadata = {
 };
 
 const team = [
-  { name: "Osundoja Osundare", role: "Founder & CEO" },
-  { name: "Olanrewaju Akande", role: "Co-Founder & COO" },
+  {
+    name: "Osundoja Osundare",
+    role: "Founder & CEO",
+    bio: "Osundoja leads Pasturelands and is the person investor enquiries go to. Osundoja is also the founder of Dodja Errands, a Nigerian platform that connects people who need pickups and deliveries with independent riders nearby.",
+  },
+  {
+    name: "Olanrewaju Akande",
+    role: "Co-Founder & COO",
+    bio: "Olanrewaju runs day-to-day operations at Pasturelands. His background is in agricultural engineering and data science. He is also Chief Operating Officer of Rankine Innovation Lab, where he leads operations, partnerships and regulatory strategy, and he co-founded Dodja Errands with Osundoja.",
+  },
 ];
 
 const reasons = [
@@ -89,6 +97,7 @@ export default function AboutPage() {
                 <div>
                   <h3 className="text-[1.875rem]">{p.name}</h3>
                   <p className="mt-1 font-bold text-terracotta">{p.role}</p>
+                  <p className="mt-4 max-w-xl">{p.bio}</p>
                 </div>
               </li>
             ))}
@@ -110,12 +119,10 @@ export default function AboutPage() {
                 ["Registered name", site.legalName],
                 ["Registration number", site.rcNumber],
                 ["Incorporated", "September 2026, Nigeria"],
-                ["Office", site.address],
                 ["Phone", site.phone, telHref()],
                 ["Email", site.email, `mailto:${site.email}`],
               ] as [string, string, string?][]
             )
-              .filter(([, v]) => !isPlaceholder(v))
               .map(([k, v, href]) => (
                 <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr]">
                   <dt className="font-bold text-green-900">{k}</dt>
