@@ -15,12 +15,12 @@ const team = [
   {
     name: "Osundoja Osundare",
     role: "Founder & CEO",
-    bio: "Osundoja founded Pasturelands to buy homes directly from owners in Abuja and Lagos, and leads the company as CEO. Investor enquiries go straight to Osundoja.",
+    bio: "Osundoja founded Pasturelands to give homeowners in Abuja and Lagos a direct way to sell, with no agents and no fees. As CEO, Osundoja sets the company's direction and is the contact for investors.",
   },
   {
     name: "Olanrewaju Akande",
     role: "Co-Founder & COO",
-    bio: "Olanrewaju runs operations at Pasturelands. He is also a co-founder and Chief Operating Officer of Rankine Innovation Lab, where he leads commercial partnerships, investor relations and regulatory strategy, and he is the school administrator at Baobab Digital Academy.",
+    bio: "Olanrewaju co-founded Pasturelands and runs its operations. That covers the path each home takes with us: the first enquiry, the title check, the cash offer, payment to the owner and the renovation before resale.",
   },
 ];
 
