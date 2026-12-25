@@ -12,8 +12,16 @@ export const metadata: Metadata = {
 };
 
 const team = [
-  { name: "Osundoja Osundare", role: "Founder & CEO" },
-  { name: "Olanrewaju Akande", role: "Co-Founder & COO" },
+  {
+    name: "Osundoja Osundare",
+    role: "Founder & CEO",
+    bio: "Osundoja founded Pasturelands to give homeowners in Abuja and Lagos a direct way to sell, with no agents and no fees. As CEO, Osundoja sets the company's direction and is the contact for investors.",
+  },
+  {
+    name: "Olanrewaju Akande",
+    role: "Co-Founder & COO",
+    bio: "Olanrewaju co-founded Pasturelands and runs its operations. That covers the path each home takes with us: the first enquiry, the title check, the cash offer, payment to the owner and the renovation before resale.",
+  },
 ];
 
 const reasons = [
@@ -89,6 +97,7 @@ export default function AboutPage() {
                 <div>
                   <h3 className="text-[1.875rem]">{p.name}</h3>
                   <p className="mt-1 font-bold text-terracotta">{p.role}</p>
+                  <p className="mt-4 max-w-xl">{p.bio}</p>
                 </div>
               </li>
             ))}
@@ -110,24 +119,24 @@ export default function AboutPage() {
                 ["Registered name", site.legalName],
                 ["Registration number", site.rcNumber],
                 ["Incorporated", "September 2026, Nigeria"],
-                ["Office", site.address],
                 ["Phone", site.phone, telHref()],
                 ["Email", site.email, `mailto:${site.email}`],
               ] as [string, string, string?][]
-            ).map(([k, v, href]) => (
-              <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr]">
-                <dt className="font-bold text-green-900">{k}</dt>
-                <dd>
-                  {href ? (
-                    <a href={href} className="font-bold text-terracotta underline underline-offset-4">
-                      {v}
-                    </a>
-                  ) : (
-                    v
-                  )}
-                </dd>
-              </div>
-            ))}
+            )
+              .map(([k, v, href]) => (
+                <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr]">
+                  <dt className="font-bold text-green-900">{k}</dt>
+                  <dd>
+                    {href ? (
+                      <a href={href} className="font-bold text-terracotta underline underline-offset-4">
+                        {v}
+                      </a>
+                    ) : (
+                      v
+                    )}
+                  </dd>
+                </div>
+              ))}
           </dl>
         </Container>
         <Container className="mt-16">

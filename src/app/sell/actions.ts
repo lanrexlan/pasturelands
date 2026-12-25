@@ -11,15 +11,14 @@ import {
   type LeadInput,
 } from "@/lib/lead";
 import { clientKey, looksLikeBot } from "@/lib/request";
-import { site } from "@/lib/site";
+import { contactFallback, site } from "@/lib/site";
 import { dashboardUrl, rpc, signedPhotoUrls, SupabaseError, supabaseConfigured } from "@/lib/supabase";
 
 export type SubmitResult =
   | { ok: true; ref: string }
   | { ok: false; errors?: FieldErrors; message?: string };
 
-const unavailable =
-  "We couldn't send your details just now. Your answers are saved on this device, so please try again in a few minutes, or message us on WhatsApp.";
+const unavailable = `We couldn't send your details just now. Your answers are saved on this device, so please try again in a few minutes, or ${contactFallback}.`;
 
 export async function submitLead(
   input: LeadInput & { website?: string; startedAt?: number },
@@ -75,7 +74,7 @@ export async function submitLead(
     if (err instanceof SupabaseError && err.message.includes("rate_limited")) {
       return {
         ok: false,
-        message: "We've had several forms from this connection in the last hour. Please message us on WhatsApp instead and we'll pick it up from there.",
+        message: `We've had several forms from this connection in the last hour. Please ${contactFallback} instead and we'll pick it up from there.`,
       };
     }
     console.error("[sell] submit_lead failed", err);

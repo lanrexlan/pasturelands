@@ -175,7 +175,7 @@ export function ChoiceGroup({
   optional?: boolean;
 }) {
   const id = useId();
-  const cols = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" }[columns];
+  const cols = { 1: "", 2: "sm:grid-cols-2", 3: "md:grid-cols-3 lg:max-xl:grid-cols-1" }[columns];
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-err` : null].filter(Boolean).join(" ");
   return (
     <fieldset aria-describedby={describedBy || undefined} data-invalid={error ? "" : undefined}>

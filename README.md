@@ -10,9 +10,9 @@ The brief is in `PASTURELANDS_WEBSITE_HANDOVER.md`.
 | `/` Home | Redesigned (architectural artwork, editorial layout) |
 | `/sell` Seller form | Built, end to end: Supabase + Resend email |
 | `/homes`, `/homes/[slug]` | Built. Designed empty state with waitlist sign-up; cards and detail pages read published listings |
-| `/about` | Built. Founder photos and bios are placeholders |
+| `/about` | Built. Founder bios are in; photos still to come |
 | `/investors` | Built. Contact only; emails `INVESTOR_EMAIL_TO` |
-| `/privacy` | Drafted for the NDPA 2023. Marked [TO BE REVIEWED BY COUNSEL] |
+| `/privacy` | Built for the NDPA 2023 |
 
 ## Run locally
 
@@ -102,6 +102,6 @@ emailed to `LEADS_EMAIL_TO` (investors: `INVESTOR_EMAIL_TO`).
 
 ## Placeholders the founders must supply
 
-`[WHATSAPP NUMBER]` (env) · `[Office address]` · `[Domain]` ·
-founder photos and bios · first listing photos · counsel's review of the privacy notice.
+Founder photos · first listing photos.
+If the WhatsApp number is ever blank, the site hides WhatsApp and points people to phone and email instead.
 Also confirm the FAQ answers and step wording in `src/components/home/` describe how you actually work.

@@ -4,9 +4,12 @@ import { recipients, sendEmail, tableEmail } from "@/lib/email";
 import { amountRanges, cities, enquirySchema, interests, validateEnquiry, type EnquiryErrors, type EnquiryInput } from "@/lib/enquiry";
 import { labelFor, normalisePhone } from "@/lib/lead";
 import { clientKey, looksLikeBot } from "@/lib/request";
+import { contactFallback } from "@/lib/site";
 import { dashboardUrl, rpc, SupabaseError, supabaseConfigured } from "@/lib/supabase";
 
 export type EnquiryResult = { ok: true } | { ok: false; errors?: EnquiryErrors; message?: string };
+
+const unavailable = `We couldn't send this just now. Please try again shortly, or ${contactFallback}.`;
 
 const subjects = {
   buyer: "Buyer enquiry",
@@ -26,7 +29,7 @@ export async function submitEnquiry(
   }
   if (!supabaseConfigured) {
     console.error("[enquiry] Supabase environment variables are not set");
-    return { ok: false, message: "We couldn't send this just now. Please try again shortly, or message us on WhatsApp." };
+    return { ok: false, message: unavailable };
   }
 
   const v = parsed.data;
@@ -54,10 +57,10 @@ export async function submitEnquiry(
     });
   } catch (err) {
     if (err instanceof SupabaseError && err.message.includes("rate_limited")) {
-      return { ok: false, message: "We've had several messages from this connection in the last hour. Please message us on WhatsApp instead." };
+      return { ok: false, message: `We've had several messages from this connection in the last hour. Please ${contactFallback} instead.` };
     }
     console.error("[enquiry] submit_enquiry failed", err);
-    return { ok: false, message: "We couldn't send this just now. Please try again shortly, or message us on WhatsApp." };
+    return { ok: false, message: unavailable };
   }
 
   const { text, html } = tableEmail(

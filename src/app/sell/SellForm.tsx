@@ -6,7 +6,7 @@ import { ChoiceGroup, ErrorText, Honeypot, SelectField, TextField } from "@/comp
 import { Arrow, WhatsAppIcon, buttonStyles } from "@/components/ui";
 import { emptyLead, groupDigits, labelFor, options, validateStep, type FieldErrors, type LeadInput } from "@/lib/lead";
 import { uploadSellerPhoto } from "@/lib/photos";
-import { site, whatsappLink } from "@/lib/site";
+import { contactFallback, hasWhatsApp, site, whatsappLink } from "@/lib/site";
 import { supabaseConfigured } from "@/lib/supabase";
 import { submitLead } from "./actions";
 
@@ -174,7 +174,7 @@ export function SellForm() {
           const firstBad = steps.findIndex((_, i) => Object.keys(validateStep(i, values)).length > 0);
           if (firstBad >= 0 && firstBad !== step) setStep(firstBad);
         }
-        setFormMessage(res.message ?? "Something went wrong. Please try again.");
+        setFormMessage(res.message ?? `Something went wrong. Please try again, or ${contactFallback}.`);
       } catch {
         setFormMessage(
           "Your connection seems to have dropped. Your answers are saved on this device. Check your signal and tap Send again.",
@@ -187,7 +187,7 @@ export function SellForm() {
     if (!files?.length) return;
     setPhotoError("");
     if (!supabaseConfigured) {
-      setPhotoError("Photo upload isn't available right now. You can skip this step and send photos on WhatsApp later.");
+      setPhotoError("Photo upload isn't available right now. You can skip this step and send photos later.");
       return;
     }
     const room = MAX_PHOTOS - photos.length;
@@ -659,15 +659,17 @@ function Confirmation({
       </ol>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href={whatsappLink(message)} className={buttonStyles.dark} target="_blank" rel="noopener">
-          <WhatsAppIcon /> Message us on WhatsApp
-        </a>
+        {hasWhatsApp && (
+          <a href={whatsappLink(message)} className={buttonStyles.dark} target="_blank" rel="noopener">
+            <WhatsAppIcon /> Message us on WhatsApp
+          </a>
+        )}
         <Link href="/" className={`${buttonStyles.light} border-2 border-green-900`}>
           Back to the home page
         </Link>
       </div>
       <p className="mt-4 text-[0.9375rem]">
-        {site.replyPromise} If you have documents or more photos, you can send them on WhatsApp{hasRef ? " with your reference" : ""}.
+        {site.replyPromise} If you have documents or more photos, you can {hasWhatsApp ? "send them on WhatsApp" : `email them to ${site.email}`}{hasRef ? " with your reference" : ""}.
       </p>
     </div>
   );

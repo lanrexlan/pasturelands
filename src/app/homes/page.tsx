@@ -5,7 +5,7 @@ import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
 import { Container, Eyebrow, WhatsAppIcon } from "@/components/ui";
 import { getListings } from "@/lib/listings";
-import { site, whatsappLink } from "@/lib/site";
+import { hasWhatsApp, site, whatsappLink } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -28,8 +28,10 @@ export default async function HomesPage() {
     <>
       <PageIntro eyebrow="Homes for sale and rent" title="Verified, renovated homes. No agency fee.">
         <p>
-          Every home here was bought by us directly from its owner, checked by our lawyer and renovated before
-          listing. You deal with us, not an agent.
+          {listings.length > 0
+            ? "Every home here was bought by us directly from its owner, checked by our lawyer and renovated before listing."
+            : "We buy every home directly from its owner, have our lawyer check the title and renovate it before listing."}{" "}
+          You deal with us, not an agent.
         </p>
       </PageIntro>
 
@@ -80,16 +82,21 @@ export default async function HomesPage() {
                 />
               </div>
               <p className="mt-6 border-t border-line pt-5 text-[0.9375rem]">
-                Or{" "}
-                <a
-                  href={whatsappLink("Hello Pasturelands, please tell me when your first homes are ready.")}
-                  className="inline-flex items-center gap-1.5 font-bold text-green-900 underline underline-offset-4"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <WhatsAppIcon className="h-4 w-4" /> message us on WhatsApp
-                </a>
-                . {site.replyPromise}
+                {hasWhatsApp && (
+                  <>
+                    Or{" "}
+                    <a
+                      href={whatsappLink("Hello Pasturelands, please tell me when your first homes are ready.")}
+                      className="inline-flex items-center gap-1.5 font-bold text-green-900 underline underline-offset-4"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <WhatsAppIcon className="h-4 w-4" /> message us on WhatsApp
+                    </a>
+                    .{" "}
+                  </>
+                )}
+                {site.replyPromise}
               </p>
             </div>
           </Container>

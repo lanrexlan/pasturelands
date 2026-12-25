@@ -7,7 +7,7 @@ import { listingPrice, listingType, TitleVerifiedBadge } from "@/components/home
 import { Container, Eyebrow, WhatsAppIcon, buttonStyles } from "@/components/ui";
 import { formatNaira, labelFor, options } from "@/lib/lead";
 import { getListing, photoUrl, stateLabel, statusLabel } from "@/lib/listings";
-import { site, whatsappLink } from "@/lib/site";
+import { hasWhatsApp, site, whatsappLink } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -172,10 +172,16 @@ export default async function ListingPage({ params }: Props) {
           <div className="border-t-4 border-green-900 bg-paper p-6 sm:p-8">
             <h2 className="text-[1.75rem]">Ask about this home</h2>
             <p className="mt-2 text-[0.9375rem]">{site.replyPromise}</p>
-            <a href={whatsappLink(waText)} className={`${buttonStyles.dark} mt-5 w-full`} target="_blank" rel="noopener">
-              <WhatsAppIcon /> Ask on WhatsApp
-            </a>
-            <p className="my-5 text-center text-[0.9375rem]">or send us a message</p>
+            {hasWhatsApp ? (
+              <>
+                <a href={whatsappLink(waText)} className={`${buttonStyles.dark} mt-5 w-full`} target="_blank" rel="noopener">
+                  <WhatsAppIcon /> Ask on WhatsApp
+                </a>
+                <p className="my-5 text-center text-[0.9375rem]">or send us a message</p>
+              </>
+            ) : (
+              <div className="mt-5" />
+            )}
             <EnquiryForm
               kind="buyer"
               listingId={l.id}
