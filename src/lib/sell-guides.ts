@@ -10,6 +10,8 @@ import { photos, type Photo } from "./site-photos";
  */
 export type SellGuide = {
   slug: string;
+  /** Held back: no page, no links, not in the sitemap. Remove to publish. */
+  draft?: true;
   /** Link text in the footer and between guides. */
   label: string;
   /** One line under the label where guides are listed. */
@@ -34,7 +36,7 @@ const charges = {
   a: "You pay us no agency fee or commission, and we pay for our own title checks and inspection. A sale can also involve government charges and tax. Before you accept an offer, ask us to go through each charge with you and who pays it.",
 };
 
-export const sellGuides: SellGuide[] = [
+const allGuides: SellGuide[] = [
   {
     slug: "abuja",
     label: "Sell in Abuja",
@@ -91,6 +93,8 @@ export const sellGuides: SellGuide[] = [
   },
   {
     slug: "lagos",
+    // On hold until the founders' lawyer confirms whether LASRERA registration is needed.
+    draft: true,
     label: "Sell in Lagos",
     summary: "Governor’s Consent, family land and federal titles.",
     metaTitle: "Sell your house in Lagos for cash",
@@ -258,6 +262,9 @@ export const sellGuides: SellGuide[] = [
     ],
   },
 ];
+
+/** Published guides only. */
+export const sellGuides = allGuides.filter((g) => !g.draft);
 
 export function getSellGuide(slug: string) {
   return sellGuides.find((g) => g.slug === slug);

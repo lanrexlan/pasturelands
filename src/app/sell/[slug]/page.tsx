@@ -116,7 +116,7 @@ export default async function SellGuidePage({ params }: PageProps<"/sell/[slug]"
           <h2 id="more-heading" className="text-[2rem]">
             More for sellers
           </h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
+          <ul className="mt-8 grid gap-6 md:auto-cols-fr md:grid-flow-col md:gap-8">
             {others.map((g) => (
               <li key={g.slug} className="relative border-t-2 border-green-900 pt-5">
                 <Link

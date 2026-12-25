@@ -9,7 +9,7 @@ The brief is in `PASTURELANDS_WEBSITE_HANDOVER.md`.
 | --- | --- |
 | `/` Home | Redesigned (architectural artwork, editorial layout) |
 | `/sell` Seller form | Built, end to end: Supabase + Resend email |
-| `/sell/abuja`, `/sell/lagos`, `/sell/from-abroad`, `/sell/inherited-home` | Built. Seller guides; all the words are in `src/lib/sell-guides.ts`. Legal points need the founders' lawyer to review |
+| `/sell/abuja`, `/sell/from-abroad`, `/sell/inherited-home` | Built. Seller guides; `/sell/lagos` is written but held as a draft (`draft: true`) until the lawyer confirms the LASRERA position; all the words are in `src/lib/sell-guides.ts`. Legal points need the founders' lawyer to review |
 | `/homes`, `/homes/[slug]` | Built. Designed empty state with waitlist sign-up; cards and detail pages read published listings |
 | `/about` | Built. Founder bios are in; photos still to come |
 | `/investors` | Built. Contact only; emails `INVESTOR_EMAIL_TO` |
@@ -41,8 +41,7 @@ If Resend isn't configured, leads are still saved; the email is skipped and a wa
 ## Supabase
 
 The schema lives in `supabase/migrations/`. It has already been applied to the `pasturelands`
-project, except `20261225000001_lead_heard_from.sql`, which must be applied before the form question that uses it
-goes live. To set up a fresh project, run the migrations in order in the SQL editor or with
+project. To set up a fresh project, run the migrations in order in the SQL editor or with
 `supabase db push`.
 
 What it creates:
