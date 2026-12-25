@@ -1,9 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import { LogoMark } from "@/components/LogoMark";
-import { IsoHouse } from "@/components/illustrations/IsoHouse";
+import { photos } from "@/lib/site-photos";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -12,20 +11,7 @@ async function font(file: string) {
   return readFile(join(process.cwd(), "assets/fonts", file));
 }
 
-/**
- * Satori only accepts intrinsic elements inside <svg>, so expand the
- * illustration's helper components into plain SVG elements first.
- */
-function flatten(node: ReactNode): ReactNode {
-  if (!isValidElement<{ children?: ReactNode; className?: string }>(node)) return node;
-  if (typeof node.type === "function") {
-    return flatten((node.type as (p: unknown) => ReactNode)(node.props));
-  }
-  const kids = Children.map(node.props.children, flatten);
-  return cloneElement(node, { className: undefined }, kids);
-}
-
-/** Shared Open Graph card: headline on sand, house on a terracotta panel. */
+/** Shared Open Graph card: headline on sand beside a photo. */
 export async function renderOg({
   eyebrow,
   title,
@@ -33,9 +19,11 @@ export async function renderOg({
   eyebrow: string;
   title: string;
 }) {
-  const [serif, sansBold] = await Promise.all([
+  const [serif, sansBold, photo] = await Promise.all([
     font("dm-serif-display-latin-400-normal.woff"),
     font("dm-sans-latin-700-normal.woff"),
+    // Satori cannot read WebP, so the card has its own JPEG crop.
+    readFile(join(process.cwd(), "assets/og-photo.jpg"), "base64"),
   ]);
 
   return new ImageResponse(
@@ -80,17 +68,24 @@ export async function renderOg({
           </div>
           <div style={{ display: "flex", height: 6, width: 120, background: "#16302A" }} />
         </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            width: 560,
-            background: "#A7481F",
-            overflow: "hidden",
-          }}
-        >
-          {flatten(<IsoHouse animate={false} title="" />)}
+        <div style={{ display: "flex", position: "relative", width: 560, height: 630 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`data:image/jpeg;base64,${photo}`} alt="" width={560} height={630} />
+          <div
+            style={{
+              display: "flex",
+              position: "absolute",
+              left: 0,
+              bottom: 0,
+              padding: "8px 14px",
+              background: "#16302A",
+              color: "#F3EDE2",
+              fontFamily: "DM Sans",
+              fontSize: 16,
+            }}
+          >
+            {`${photos.hero.place}. Photo: ${photos.hero.author}, ${photos.hero.licence}`}
+          </div>
         </div>
       </div>
     ),

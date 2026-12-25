@@ -40,14 +40,16 @@ export const faqs: { q: string; text: string }[] = [
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-heading" className="border-t border-line bg-paper py-20 sm:py-24">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <div>
+    <section aria-labelledby="faq-heading" className="bg-paper py-16 lg:py-24">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-[1fr_24rem] lg:items-end lg:gap-16">
+          <div>
           <Eyebrow>Questions</Eyebrow>
-          <h2 id="faq-heading" className="mt-4 text-[2.5rem] sm:text-[3.25rem]">
+          <h2 id="faq-heading" className="section-title mt-5">
             What owners ask us.
           </h2>
-          <p className="mt-6 max-w-sm">
+          </div>
+          <p>
             Something else on your mind? Ask us on{" "}
             <Link href="/sell" className="font-bold text-terracotta underline underline-offset-4">
               the offer form
@@ -66,15 +68,20 @@ export function Faq() {
           </p>
         </div>
 
-        <div className="border-t-2 border-green-900">
-          {faqs.map((f) => (
-            <details key={f.q} className="group border-b border-line">
-              <summary className="flex min-h-16 items-center justify-between gap-6 py-5 font-bold text-green-900">
-                <span className="text-[1.125rem] leading-snug">{f.q}</span>
-                <PlusIcon className="h-5 w-5 shrink-0 text-terracotta group-open:hidden" aria-hidden="true" /><MinusIcon className="hidden h-5 w-5 shrink-0 text-terracotta group-open:block" aria-hidden="true" />
-              </summary>
-              <p className="max-w-2xl pb-6">{f.text}</p>
-            </details>
+        <div className="mt-12 grid gap-x-16 lg:grid-cols-2">
+          {[faqs.slice(0, 4), faqs.slice(4)].map((column, i) => (
+            <div key={i} className={i === 0 ? "border-t-2 border-green-900" : "lg:border-t-2 lg:border-green-900"}>
+              {column.map((f) => (
+                <details key={f.q} className="group border-b border-line">
+                  <summary className="flex min-h-16 items-center justify-between gap-6 py-5 font-bold text-green-900">
+                    <span className="text-[1.125rem] leading-snug">{f.q}</span>
+                    <PlusIcon className="h-5 w-5 shrink-0 text-terracotta group-open:hidden" aria-hidden="true" />
+                    <MinusIcon className="hidden h-5 w-5 shrink-0 text-terracotta group-open:block" aria-hidden="true" />
+                  </summary>
+                  <p className="max-w-2xl pb-6">{f.text}</p>
+                </details>
+              ))}
+            </div>
           ))}
         </div>
       </Container>

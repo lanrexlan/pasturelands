@@ -95,9 +95,9 @@ emailed to `LEADS_EMAIL_TO` (investors: `INVESTOR_EMAIL_TO`).
 
 - Colours: the deck palette only (Tailwind's default palette is switched off in `globals.css`).
   Text/background pairs are checked for WCAG AA.
-- Architectural artwork is served as optimized WebP from `public/images/`. It is decorative concept art, not a property listing.
+- Photos are freely licensed (CC BY-SA 4.0) and live in `public/images/photos/`, with their credits in `src/lib/site-photos.ts` and on `/photo-credits`. They show places, not Pasturelands homes: never caption one as a home we bought or sold. The share card uses `assets/og-photo.jpg`.
 - DM Sans and DM Serif Display are self-hosted from `assets/fonts/`; builds do not fetch Google Fonts.
-- The selected design direction uses a forest green hero, serif typography, fine rules and terracotta buyer sections.
+- The selected design direction uses a forest green hero beside a photo, serif typography, fine rules and terracotta buyer sections.
 - Content remains visible without scroll effects. Form transitions respect `prefers-reduced-motion`.
 
 ## Placeholders the founders must supply

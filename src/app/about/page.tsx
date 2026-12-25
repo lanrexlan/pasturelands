@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
+import { PhotoFigure } from "@/components/PhotoFigure";
 import { Arrow, ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { site, telHref } from "@/lib/site";
+import { photos } from "@/lib/site-photos";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -45,7 +46,7 @@ export default function AboutPage() {
       <PageIntro
         eyebrow="About us"
         title="A simpler way to sell a home, and a safer way to buy one."
-        art={<Image src="/images/architecture-hero.webp" alt="Architectural illustration of a Nigerian courtyard home" width={900} height={1000} className="aspect-[4/5] w-full object-cover object-right" />}
+        art={<PhotoFigure photo={photos.about} sizes="(min-width: 1024px) 40vw, 100vw" preload className="aspect-[4/3] w-full lg:aspect-[4/5]" />}
       >
         <p>
           Pasturelands buys homes directly from owners who need to sell quickly. We check each title, pay within weeks,

@@ -1,4 +1,6 @@
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { photos } from "@/lib/site-photos";
+import { PhotoFigure } from "../PhotoFigure";
 import { Container, Eyebrow } from "../ui";
 
 const checks = [
@@ -24,39 +26,38 @@ const checks = [
   },
 ];
 
+/** A paper checklist laid over the edge of a photo. */
 export function Verification() {
   return (
-    <section aria-labelledby="verify-heading" className="relative overflow-hidden bg-sand py-20 sm:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <div data-reveal>
+    <section aria-labelledby="verify-heading" className="bg-sand py-16 lg:py-24">
+      <Container className="lg:grid lg:grid-cols-12 lg:items-center">
+        <PhotoFigure
+          photo={photos.verify}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="aspect-[4/3] lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:aspect-auto lg:h-[calc(100%-6rem)]"
+          captionClassName="left-0 top-0 lg:bottom-0 lg:top-auto"
+        />
+        <div className="relative z-10 mx-0 -mt-10 ml-4 border-t-4 border-terracotta bg-paper p-6 sm:ml-12 sm:p-10 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:m-0 lg:p-12">
           <Eyebrow>Our verification promise</Eyebrow>
-          <h2 id="verify-heading" className="mt-4 text-[2.5rem] sm:text-[3.25rem]">
+          <h2 id="verify-heading" className="mt-4 text-[2.25rem] sm:text-[3rem]">
             We check every title before we pay for it.
           </h2>
-          <p className="mt-6 max-w-md">
+          <p className="mt-5">
             This protects you as a seller, because the sale won&apos;t fall apart later. And it protects the next buyer,
             because the home they buy from us has already been checked.
           </p>
-
+          <ol className="mt-8 grid gap-6">
+            {checks.map((c) => (
+              <li key={c.title} className="flex gap-4">
+                <CheckIcon size={24} weight="bold" className="mt-0.5 shrink-0 text-terracotta" aria-hidden="true" />
+                <div>
+                  <h3 className="font-sans text-[1.0625rem] font-bold leading-snug text-green-900">{c.title}</h3>
+                  <p className="mt-1 text-base">{c.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-
-        <ol data-reveal className="border-t-2 border-green-900">
-          {checks.map((c, i) => (
-            <li
-              key={c.title}
-              className="group flex gap-5 border-b border-line py-6 transition-colors duration-300 hover:bg-paper sm:px-3"
-              style={{ ["--i" as string]: i }}
-            >
-              <span className="pop">
-                <CheckIcon size={24} weight="bold" className="text-green-900" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="font-sans text-[1.125rem] font-bold leading-snug text-green-900">{c.title}</h3>
-                <p className="mt-1">{c.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </Container>
     </section>
   );

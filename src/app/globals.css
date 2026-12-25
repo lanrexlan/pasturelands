@@ -125,79 +125,28 @@
   }
 }
 
-/* The seller form has its own WhatsApp link; keep the floating one from
-   covering the form's buttons on small screens. */
-@media (max-width: 63.99rem) {
-  body:has([data-hide-wa]) .wa-fab {
-    display: none;
-  }
+/* Pages with a form: the floating WhatsApp button would cover the fields. */
+body:has([data-hide-wa]) .wa-fab {
+  display: none;
 }
 
 /* Architectural direction: generous editorial grids, quiet rules and warm surfaces. */
 .header-rule { height: 1px; background: #c7d3cb66; }
-.architecture-hero { position: relative; overflow: hidden; background: var(--green-900); min-height: 760px; color: var(--mist); }
-.architecture-hero-art { object-fit: cover; object-position: center bottom; }
-.architecture-hero > div { min-height: 760px; display: flex; flex-direction: column; justify-content: space-between; }
-.architecture-hero-copy { padding-top: 58px; padding-bottom: 60px; max-width: 750px; }
-.architecture-hero h1 { color: var(--sand); font-size: clamp(3.5rem, 6.2vw, 6.4rem); line-height: 1.06; letter-spacing: -.035em; }
-.architecture-rule { width: 68px; height: 1px; background: var(--mist); margin: 36px 0; }
-.hero-subtitle { font-size: 1.65rem; line-height: 1.5; color: var(--sand); }
-.hero-description { font-size: 1.1rem; line-height: 1.65; margin-top: 16px; max-width: 390px; }
-.hero-button { margin-top: 36px; min-height: 56px; padding: 16px 30px; background: var(--sand); }
-.hero-chat { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 22px; color: var(--sand); font-size: 1rem; text-decoration: underline; text-underline-offset: 5px; }
-.hero-note { margin-top: 16px; font-size: .85rem; }
-.hero-caption { display: flex; width: fit-content; max-width: 100%; gap: 22px; padding: 20px 0 36px; border-top: 1px solid #c7d3cb66; font-size: .75rem; color: var(--sand); }
-.hero-caption span:first-child { text-transform: uppercase; letter-spacing: .16em; border-right: 1px solid #c7d3cb66; padding-right: 22px; }
-.architecture-process { padding: 90px 0; }
 .section-title { font-size: clamp(2.75rem, 4.3vw, 4.5rem); line-height: 1.07; letter-spacing: -.03em; }
-.process-list li { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 25px 0; border-top: 1px solid var(--terracotta); }
-.process-number { color: var(--terracotta); font-family: var(--font-serif); font-size: 3.65rem; line-height: 1; }
-.process-list h3 { font-size: 1.7rem; }
-.process-list p { margin-top: 10px; font-size: 1rem; max-width: 390px; }
-.architecture-buyers { position: relative; overflow: hidden; background: var(--terracotta); color: var(--paper); min-height: 380px; }
-.buyer-art { object-fit: cover; object-position: right center; }
-.buyer-copy { position: relative; padding: 64px 0; max-width: 540px; }
-.buyer-copy h2 { color: var(--paper); font-size: clamp(2.75rem, 4.4vw, 4.5rem); line-height: 1.05; margin-top: 24px; }
-.buyer-copy p { max-width: 460px; margin-top: 24px; font-size: 1.05rem; }
-.editorial-link { display: inline-flex; gap: 28px; align-items: center; margin-top: 26px; border-bottom: 1px solid currentColor; padding-bottom: 9px; font-size: .95rem; font-weight: 600; }
+.process-list li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--terracotta); }
+.process-number { color: var(--terracotta); font-family: var(--font-serif); font-size: 3.25rem; line-height: .9; }
+.process-list h3 { font-size: 1.5rem; }
+.process-list p { margin-top: .6rem; font-size: 1rem; }
+@media (min-width: 1024px) {
+  .process-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+  .process-list li { display: block; padding: 1.75rem 0 0; border-top-width: 2px; }
+  .process-number { font-size: 5.5rem; }
+  .process-list h3 { margin-top: 1.5rem; font-size: 1.65rem; }
+}
 .seller-aside { background: var(--green-900); color: var(--mist); padding: 32px; }
 .seller-form-panel { min-width: 0; }
 input, select, textarea { border-radius: 0; }
-.wa-fab { border-radius: 0; box-shadow: none; }
-@media (max-width: 1023px) {
-  .architecture-hero, .architecture-hero > div { min-height: 850px; }
-  .architecture-hero-art { object-fit: cover; object-position: 58% bottom; opacity: .32; }
-  .architecture-hero-copy { max-width: 620px; padding-top: 40px; }
-  .architecture-hero h1 { font-size: clamp(3.4rem, 7.5vw, 5.7rem); }
-  .buyer-art { opacity: .26; }
-  .architecture-process { padding: 64px 0; }
-}
 @media (max-width: 639px) {
   .site-header > div { height: 78px; }
-  .architecture-hero, .architecture-hero > div { min-height: 740px; }
-  .architecture-hero-art { object-position: 60% bottom; opacity: .25; }
-  .architecture-hero-copy { padding-top: 28px; padding-bottom: 40px; }
-  .architecture-hero h1 { font-size: 3.6rem; }
-  .architecture-rule { margin: 28px 0; }
-  .hero-subtitle { font-size: 1.35rem; }
-  .hero-description { font-size: 1rem; max-width: 290px; }
-  .hero-button { margin-top: 26px; }
-  .hero-caption { gap: 14px; font-size: .65rem; padding-bottom: 26px; }
-  .hero-caption span:first-child { padding-right: 14px; }
-  .process-list li { grid-template-columns: 62px 1fr; gap: 18px; }
-  .process-number { font-size: 2.85rem; }
-  .process-list h3 { font-size: 1.45rem; }
-  .buyer-copy { padding: 48px 0; }
-  .buyer-copy p { max-width: 310px; }
   .seller-aside { padding: 28px; }
-}
-@media (min-width: 1024px) {
-  .architecture-hero-art { object-position: center top; }
-}
-@media (max-width: 639px) {
-  .architecture-hero, .architecture-hero > div { min-height: 890px; }
-  .architecture-hero > div { padding-bottom: 290px; }
-  .architecture-hero-copy { padding-bottom: 22px; }
-  .architecture-hero-art { top: auto !important; bottom: 0; height: 270px !important; opacity: 1; object-position: right center; }
-  .hero-caption { padding-bottom: 18px; }
 }

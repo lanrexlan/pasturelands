@@ -1,3 +1,5 @@
+import { photos } from "@/lib/site-photos";
+import { PhotoFigure } from "../PhotoFigure";
 import { Container, Eyebrow } from "../ui";
 
 const sellers = [
@@ -23,41 +25,29 @@ const sellers = [
   },
 ];
 
+/** Five kinds of seller and one photo, in a grid of six equal tiles. */
 export function WhoWeHelp() {
   return (
-    <section aria-labelledby="who-heading" className="on-dark bg-green-900 py-20 text-mist sm:py-24">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-        <div className="lg:sticky lg:top-8 lg:self-start">
-          <Eyebrow tone="gold">Who we help</Eyebrow>
-          <h2 id="who-heading" className="mt-4 text-[2.5rem] text-sand sm:text-[3.25rem]">
-            For owners who need a sale that is quick and certain.
-          </h2>
-          <p className="mt-6 max-w-md">
-            An agent&apos;s job is to find a buyer. We are the buyer, so there is
-            no waiting to see who turns up.
-          </p>
-          <div data-reveal className="mt-10">
-            <p className="mt-2 text-[0.9375rem]">Flats, terraces, duplexes, bungalows: we buy all kinds of homes.</p>
-          </div>
-        </div>
-
-        <ul className="border-t border-green-700">
-          {sellers.map((s, i) => (
-            <li
-              key={s.who}
-              data-reveal
-              style={{ ["--i" as string]: i }}
-              className="group relative grid gap-2 border-b border-green-700 py-7 transition-colors duration-300 hover:bg-green-700/40 xl:grid-cols-[2rem_12rem_1fr] sm:gap-6 sm:px-3"
-            >
-              <span className="font-serif text-[1.25rem] text-gold" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="font-serif text-[1.625rem] leading-tight text-sand transition-transform duration-300 group-hover:translate-x-1">
-                {s.who}
-              </h3>
-              <p>{s.line}</p>
+    <section aria-labelledby="who-heading" className="on-dark bg-green-900 py-16 text-mist lg:py-24">
+      <Container>
+        <Eyebrow tone="gold">Who we help</Eyebrow>
+        <h2 id="who-heading" className="section-title mt-5 max-w-4xl text-sand">
+          For owners who need a sale that is quick and certain.
+        </h2>
+        <p className="mt-6 max-w-2xl">
+          An agent&apos;s job is to find a buyer. We are the buyer, so there is no waiting to see who turns up. Flats,
+          terraces, duplexes, bungalows: we buy all kinds of homes.
+        </p>
+        <ul className="mt-12 grid gap-px bg-green-700 sm:grid-cols-2 lg:grid-cols-3">
+          {sellers.map((s) => (
+            <li key={s.who} className="bg-green-900 py-8 sm:p-8 lg:min-h-64">
+              <h3 className="text-[1.75rem] text-sand">{s.who}</h3>
+              <p className="mt-3">{s.line}</p>
             </li>
           ))}
+          <li className="bg-green-900">
+            <PhotoFigure photo={photos.who} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="h-full min-h-64" />
+          </li>
         </ul>
       </Container>
     </section>
