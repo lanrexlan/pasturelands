@@ -105,3 +105,7 @@ emailed to `LEADS_EMAIL_TO` (investors: `INVESTOR_EMAIL_TO`).
 Founder photos · first listing photos.
 If the WhatsApp number is ever blank, the site hides WhatsApp and points people to phone and email instead.
 Also confirm the FAQ answers and step wording in `src/components/home/` describe how you actually work.
+
+## Logo
+
+The symbol is drawn in `src/components/LogoMark.tsx` and used in the header, footer and Open Graph cards. The browser tab and phone icons are `src/app/icon.svg` and `src/app/apple-icon.png`. Files for use off the site (SVG and PNG) are in `assets/brand/`.
