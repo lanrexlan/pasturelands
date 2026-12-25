@@ -35,6 +35,14 @@ export function isPlaceholder(value: string) {
   return value === "" || value.startsWith("[");
 }
 
+/** False until the company WhatsApp number is set. Don't offer WhatsApp without it. */
+export const hasWhatsApp = !isPlaceholder(site.whatsappNumber);
+
+/** How to reach us when a form can't be sent, e.g. "message us on WhatsApp". */
+export const contactFallback = hasWhatsApp
+  ? "message us on WhatsApp"
+  : `call ${site.phone} or email ${site.email}`;
+
 /** tel: link for a displayed Nigerian or international number. */
 export function telHref(phone: string = site.phone) {
   const digits = phone.replace(/[^\d+]/g, "");

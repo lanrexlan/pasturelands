@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
 import { Arrow, ButtonLink, Container, Eyebrow } from "@/components/ui";
-import { site, telHref } from "@/lib/site";
+import { isPlaceholder, site, telHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -114,20 +114,22 @@ export default function AboutPage() {
                 ["Phone", site.phone, telHref()],
                 ["Email", site.email, `mailto:${site.email}`],
               ] as [string, string, string?][]
-            ).map(([k, v, href]) => (
-              <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr]">
-                <dt className="font-bold text-green-900">{k}</dt>
-                <dd>
-                  {href ? (
-                    <a href={href} className="font-bold text-terracotta underline underline-offset-4">
-                      {v}
-                    </a>
-                  ) : (
-                    v
-                  )}
-                </dd>
-              </div>
-            ))}
+            )
+              .filter(([, v]) => !isPlaceholder(v))
+              .map(([k, v, href]) => (
+                <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr]">
+                  <dt className="font-bold text-green-900">{k}</dt>
+                  <dd>
+                    {href ? (
+                      <a href={href} className="font-bold text-terracotta underline underline-offset-4">
+                        {v}
+                      </a>
+                    ) : (
+                      v
+                    )}
+                  </dd>
+                </div>
+              ))}
           </dl>
         </Container>
         <Container className="mt-16">

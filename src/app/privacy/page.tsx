@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageIntro } from "@/components/PageIntro";
 import { Container } from "@/components/ui";
-import { site } from "@/lib/site";
+import { hasWhatsApp, isPlaceholder, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
@@ -24,7 +24,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
           required by the Nigeria Data Protection Act 2023 (NDPA).
         </p>
         <p>
-          Contact for data protection matters: <a href={`mailto:${site.email}`}>{site.email}</a>, {site.address}.
+          Contact for data protection matters: <a href={`mailto:${site.email}`}>{site.email}</a>{!isPlaceholder(site.address) && `, ${site.address}`}.
         </p>
       </>
     ),
@@ -157,7 +157,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          Email <a href={`mailto:${site.email}?subject=Delete%20my%20data`}>{site.email}</a> or message us on WhatsApp with &quot;Delete my data&quot;. Include your reference (for
+          Email <a href={`mailto:${site.email}?subject=Delete%20my%20data`}>{site.email}</a>{hasWhatsApp && " or message us on WhatsApp"} with &quot;Delete my data&quot;. Include your reference (for
           example PL-2026-0001) if you have one. We may ask you to confirm your identity, then we&apos;ll delete your
           data and confirm we have done so within 30 days [timeframe to be confirmed by counsel], unless the law
           requires us to keep part of it; if so, we&apos;ll tell you what and why.

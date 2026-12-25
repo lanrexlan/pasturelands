@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PlusIcon, MinusIcon } from "@phosphor-icons/react/dist/ssr";
+import { hasWhatsApp, site, telHref } from "@/lib/site";
 import { Container, Eyebrow } from "../ui";
 
 export const faqs: { q: string; text: string }[] = [
@@ -51,7 +52,17 @@ export function Faq() {
             <Link href="/sell" className="font-bold text-terracotta underline underline-offset-4">
               the offer form
             </Link>{" "}
-            or on WhatsApp.
+            {hasWhatsApp ? (
+              "or on WhatsApp."
+            ) : (
+              <>
+                or call{" "}
+                <a href={telHref()} className="font-bold text-terracotta underline underline-offset-4">
+                  {site.phone}
+                </a>
+                .
+              </>
+            )}
           </p>
         </div>
 

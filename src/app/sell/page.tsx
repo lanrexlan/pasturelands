@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { Eyebrow, WhatsAppIcon } from "@/components/ui";
-import { site, telHref, whatsappLink } from "@/lib/site";
+import { hasWhatsApp, site, telHref, whatsappLink } from "@/lib/site";
 import { SellForm } from "./SellForm";
 
 export const metadata: Metadata = {
@@ -38,16 +38,18 @@ export default function SellPage() {
           </ul>
           <div className="mt-8 hidden border-t border-green-700 pt-6 lg:block">
             <p className="text-[0.9375rem]">Prefer to talk it through?</p>
-            <a
-              href={whatsappLink("Hello Pasturelands, I'd like to talk about selling my home.")}
-              className="mt-2 inline-flex min-h-11 items-center gap-2 font-medium text-sand underline decoration-terracotta decoration-2 underline-offset-[6px]"
-              target="_blank"
-              rel="noopener"
-            >
-              <WhatsAppIcon /> Chat on WhatsApp
-            </a>
+            {hasWhatsApp && (
+              <a
+                href={whatsappLink("Hello Pasturelands, I'd like to talk about selling my home.")}
+                className="mt-2 inline-flex min-h-11 items-center gap-2 font-medium text-sand underline decoration-terracotta decoration-2 underline-offset-[6px]"
+                target="_blank"
+                rel="noopener"
+              >
+                <WhatsAppIcon /> Chat on WhatsApp
+              </a>
+            )}
             <p className="mt-3 text-[0.9375rem]">
-              Or call{" "}
+              {hasWhatsApp ? "Or call" : "Call"}{" "}
               <a href={telHref()} className="font-medium text-sand underline underline-offset-4">
                 {site.phone}
               </a>{" "}
