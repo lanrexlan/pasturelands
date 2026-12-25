@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import { LogoMark } from "@/components/LogoMark";
 import { IsoHouse } from "@/components/illustrations/IsoHouse";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -49,8 +50,9 @@ export async function renderOg({
             padding: "56px 56px 56px 64px",
           }}
         >
-          <div style={{ display: "flex", fontFamily: "DM Serif Display", fontSize: 40, color: "#16302A" }}>
-            Pasturelands
+          <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: "DM Serif Display", fontSize: 44, color: "#16302A" }}>
+            {LogoMark({ height: 62 })}
+            pasturelands
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
