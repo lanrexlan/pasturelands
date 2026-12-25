@@ -542,6 +542,15 @@ export function SellForm() {
                 error={errors.contactPref}
                 columns={3}
               />
+              <SelectField
+                label="How did you hear about us?"
+                optional
+                options={options.heardFrom}
+                value={values.heardFrom}
+                onChange={(e) => set("heardFrom", e.target.value)}
+                error={errors.heardFrom}
+                placeholder="Prefer not to say"
+              />
               <div>
                 <label className="flex cursor-pointer items-start gap-3">
                   <input

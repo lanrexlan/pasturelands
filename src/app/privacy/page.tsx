@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "How Pasturelands Limited collects, uses, keeps and deletes personal data, under the Nigeria Data Protection Act 2023.",
 };
 
-const LAST_UPDATED = "23 September 2026";
+const LAST_UPDATED = "25 December 2026";
 
 const sections: { id: string; title: string; body: ReactNode }[] = [
   {
@@ -38,7 +38,8 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
           <strong>If you ask for an offer on your home</strong> (the form at <Link href="/sell">/sell</Link>): the
           property&apos;s location, type, size, age, condition and occupancy; the title documents you say you hold; your
           asking price, timing and (if you choose) your reason for selling; any photos you upload; and your name, phone
-          and WhatsApp numbers, email address, country of residence and how you&apos;d like us to contact you.
+          and WhatsApp numbers, email address, country of residence, how you&apos;d like us to contact you and (if you
+          choose) how you heard about us.
         </p>
         <p>
           <strong>If you send us an enquiry</strong> (about a home, our waitlist or investing): your name, phone number,
@@ -70,6 +71,9 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
         <li>
           <strong>To verify title and complete a purchase or sale</strong>: performance of a contract and our legal
           obligations, including record-keeping and anti-money-laundering checks.
+        </li>
+        <li>
+          <strong>To learn how owners find us</strong>, if you tell us: our legitimate interests.
         </li>
         <li>
           <strong>To keep the website safe and free of spam</strong>: our legitimate interests.

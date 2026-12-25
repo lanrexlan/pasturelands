@@ -67,6 +67,7 @@ export async function submitLead(
         email: v.email.trim() || null,
         country: v.country.trim(),
         contact_pref: v.contactPref,
+        heard_from: v.heardFrom || null,
         consent: true,
       },
     });
@@ -102,6 +103,7 @@ export async function submitLead(
       ["Asking price", price ? formatNaira(price) : "Not given"],
       ["Needs to sell", labelFor(options.timeline, v.timeline)],
       ["Reason", labelFor(options.reason, v.reason)],
+      ["Heard about us", labelFor(options.heardFrom, v.heardFrom)],
       [
         "Photos",
         v.photoPaths.length === 0
